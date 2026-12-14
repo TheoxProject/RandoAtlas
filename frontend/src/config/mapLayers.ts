@@ -141,11 +141,7 @@ export const OVERLAYS: OverlayConfig[] = [
     id: 'strava-winter',
     label: 'Strava Winter Heatmap',
     description: 'Real-world winter activity density (public z11 overzoomed)',
-    tiles: [
-      'https://heatmap-external-a.strava.com/tiles/winter/hot/{z}/{x}/{y}.png',
-      'https://heatmap-external-b.strava.com/tiles/winter/hot/{z}/{x}/{y}.png',
-      'https://heatmap-external-c.strava.com/tiles/winter/hot/{z}/{x}/{y}.png',
-    ],
+    tiles: ['/api/tiles/strava/{z}/{x}/{y}.png'],
     tileSize: 256,
     maxzoom: 11,
     defaultOpacity: 0.82,

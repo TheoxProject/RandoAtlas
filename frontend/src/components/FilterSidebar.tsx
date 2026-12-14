@@ -64,7 +64,7 @@ export function FilterSidebar({
   onOpenUploadModal,
 }: FilterSidebarProps) {
   const [collapsed, setCollapsed] = useState(false);
-  const [filtersExpanded, setFiltersExpanded] = useState(true);
+  const [filtersExpanded, setFiltersExpanded] = useState(false);
   const [geoQuery, setGeoQuery] = useState('');
   const [geoResults, setGeoResults] = useState<GeocodeResult[]>([]);
   const [geoLoading, setGeoLoading] = useState(false);
@@ -124,7 +124,7 @@ export function FilterSidebar({
   }
 
   return (
-    <aside className="absolute top-3 bottom-3 left-3 z-20 flex w-[360px] max-w-[calc(100vw-1.5rem)] flex-col overflow-hidden rounded-2xl border border-white/10 bg-slate-950/90 shadow-2xl backdrop-blur-xl">
+    <aside className="absolute top-3 bottom-3 left-3 z-20 flex w-[336px] max-w-[calc(100vw-1.5rem)] flex-col overflow-hidden rounded-2xl border border-white/10 bg-slate-950/90 shadow-2xl backdrop-blur-xl">
       {/* Header */}
       <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
         <div>
