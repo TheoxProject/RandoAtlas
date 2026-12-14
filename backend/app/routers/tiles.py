@@ -9,6 +9,7 @@ _tile_cache = TTLCache(ttl_seconds=86400.0, max_entries=512)
 _STRAVA_HOSTS = ("a", "b", "c")
 
 
+@router.get("/strava/backcountry/{z}/{x}/{y}.png")
 @router.get("/strava/{z}/{x}/{y}.png")
 def proxy_strava_backcountry_tile(z: int, x: int, y: int) -> Response:
     """Proxy public Strava BackcountrySki heatmap tiles (z <= 11) to avoid browser CORS blocks."""
@@ -24,7 +25,7 @@ def proxy_strava_backcountry_tile(z: int, x: int, y: int) -> Response:
         return Response(
             content=cached,
             media_type="image/png",
-            headers={"Cache-Control": "public, max-age=86400"},
+            headers={"Cache-Control": "public, max-age=3600"},
         )
 
     host = _STRAVA_HOSTS[(x + y) % len(_STRAVA_HOSTS)]
@@ -48,5 +49,5 @@ def proxy_strava_backcountry_tile(z: int, x: int, y: int) -> Response:
     return Response(
         content=resp.content,
         media_type="image/png",
-        headers={"Cache-Control": "public, max-age=86400"},
+        headers={"Cache-Control": "public, max-age=3600"},
     )
