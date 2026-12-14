@@ -10,15 +10,15 @@ _STRAVA_HOSTS = ("a", "b", "c")
 
 
 @router.get("/strava/{z}/{x}/{y}.png")
-def proxy_strava_winter_tile(z: int, x: int, y: int) -> Response:
-    """Proxy public Strava winter heatmap tiles (z <= 11) so MapLibre WebGL avoids CORS blocks."""
+def proxy_strava_backcountry_tile(z: int, x: int, y: int) -> Response:
+    """Proxy public Strava BackcountrySki heatmap tiles (z <= 11) to avoid browser CORS blocks."""
     if z < 0 or z > 11:
         raise HTTPException(status_code=400, detail="Zoom level must be between 0 and 11")
     max_coord = (1 << z) - 1
     if x < 0 or x > max_coord or y < 0 or y > max_coord:
         raise HTTPException(status_code=400, detail="Tile coordinates out of range")
 
-    cache_key = f"strava:{z}:{x}:{y}"
+    cache_key = f"strava:backcountry:{z}:{x}:{y}"
     cached = _tile_cache.get(cache_key)
     if isinstance(cached, bytes):
         return Response(
@@ -28,7 +28,7 @@ def proxy_strava_winter_tile(z: int, x: int, y: int) -> Response:
         )
 
     host = _STRAVA_HOSTS[(x + y) % len(_STRAVA_HOSTS)]
-    url = f"https://heatmap-external-{host}.strava.com/tiles/winter/hot/{z}/{x}/{y}.png"
+    url = f"https://heatmap-external-{host}.strava.com/tiles/sport_BackcountrySki/hot/{z}/{x}/{y}.png"
 
     try:
         with httpx.Client(

@@ -752,7 +752,7 @@ export function MapCanvas({
                 ? 'bg-orange-500/25 text-orange-200 ring-1 ring-orange-400/40'
                 : 'text-slate-300 hover:bg-white/10'
             }`}
-            title="Toggle Strava Global Winter Heatmap"
+            title="Toggle Strava Backcountry Ski Heatmap"
           >
             <Flame className="h-3.5 w-3.5" />
             Strava

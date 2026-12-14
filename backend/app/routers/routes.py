@@ -34,7 +34,7 @@ MAX_GPX_BYTES = 5 * 1024 * 1024  # 5 MB
 def _strava_heatmap_url(lat: float, lon: float) -> str:
     return (
         "https://www.strava.com/maps/global-heatmap"
-        "?sport=Winter&style=dark&terrain=false&labels=true&poi=true"
+        "?sport=BackcountrySki&style=dark&terrain=false&labels=true&poi=true"
         f"&cPhotos=true&gColor=hot&gOpacity=100#14/{lat:.4f}/{lon:.4f}"
     )
 

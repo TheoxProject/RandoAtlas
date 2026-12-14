@@ -139,13 +139,13 @@ export const OVERLAYS: OverlayConfig[] = [
   },
   {
     id: 'strava-winter',
-    label: 'Strava Winter Heatmap',
-    description: 'Real-world winter activity density (public z11 overzoomed)',
+    label: 'Strava Backcountry Ski',
+    description: 'Backcountry skiing / ski touring density (public z11 overzoomed)',
     tiles: ['/api/tiles/strava/{z}/{x}/{y}.png'],
     tileSize: 256,
     maxzoom: 11,
     defaultOpacity: 0.82,
-    attribution: 'Strava Global Heatmap (public winter)',
+    attribution: 'Strava Global Heatmap (Backcountry Ski)',
   },
   {
     id: 'wildlife-ch',

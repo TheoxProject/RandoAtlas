@@ -165,7 +165,7 @@ export function RouteDrawer({
                 </div>
               </div>
 
-              {/* Where People Truly Go (Strava Winter Heatmap + Community GPS Outings) */}
+              {/* Where People Truly Go (Strava Backcountry Ski Heatmap + Community GPS Outings) */}
               <div className="rounded-xl border border-orange-400/25 bg-orange-500/10 p-3">
                 <div className="flex items-center justify-between gap-2">
                   <span className="flex items-center gap-1.5 font-semibold text-orange-200">
@@ -185,8 +185,8 @@ export function RouteDrawer({
                   </button>
                 </div>
                 <p className="mt-1.5 text-[11px] leading-relaxed text-orange-100/80">
-                  Public Strava Winter Heatmap tiles render up to zoom 11 (overzoomed on map).
-                  For full high-zoom tracks, open the exact summit directly in Strava:
+                  Public Strava Backcountry Ski Heatmap tiles render up to zoom 11 (overzoomed on
+                  map). For full high-zoom tracks, open the exact summit directly in Strava:
                 </p>
                 <a
                   href={detail.strava_heatmap_url}
