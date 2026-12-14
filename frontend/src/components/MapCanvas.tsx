@@ -728,8 +728,8 @@ export function MapCanvas({
       )}
 
       {/* Top-right floating Map & Slope Layer Controls */}
-      <div className="absolute top-4 right-4 z-20 flex flex-col items-end gap-2">
-        <div className="flex items-center gap-1.5 rounded-xl border border-white/10 bg-slate-950/85 p-1.5 shadow-xl backdrop-blur-md">
+      <div className="absolute top-3 right-3 z-20 flex max-w-[calc(100vw-1.5rem)] flex-col items-end gap-2">
+        <div className="flex flex-wrap items-center justify-end gap-1 rounded-xl border border-white/10 bg-slate-950/85 p-1.5 shadow-xl backdrop-blur-md">
           <button
             type="button"
             onClick={toggle3DMode}

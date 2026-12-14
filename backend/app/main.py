@@ -11,7 +11,7 @@ from sqlalchemy.orm import Session
 from backend.app.config import get_settings
 from backend.app.database import get_db
 from backend.app.models import Route
-from backend.app.routers import geocode, routes, sync
+from backend.app.routers import geocode, routes, sync, tiles
 from backend.app.schemas import HealthResponse
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -45,6 +45,7 @@ def create_app() -> FastAPI:
     app.include_router(routes.router, prefix="/api")
     app.include_router(geocode.router, prefix="/api")
     app.include_router(sync.router, prefix="/api")
+    app.include_router(tiles.router, prefix="/api")
 
     if FRONTEND_DIST.exists() and (FRONTEND_DIST / "index.html").exists():
         assets_dir = FRONTEND_DIST / "assets"

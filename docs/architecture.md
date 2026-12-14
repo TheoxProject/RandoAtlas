@@ -122,7 +122,7 @@ All external tile endpoints and API schemas below were live-verified against off
 - **Swiss Wildlife Quiet Zones**:
   `https://wmts.geo.admin.ch/1.0.0/ch.bafu.wrz-wildruhezonen_portal/default/current/3857/{z}/{x}/{y}.png`
 - **Strava Public Winter Heatmap**:
-  `https://heatmap-external-{a,b,c}.strava.com/tiles/winter/hot/{z}/{x}/{y}.png` (`maxzoom: 11`, overzoomed by MapLibre; paired with real Camptocamp community GPS outing tracks and a 1-click Strava Global Heatmap deep-link).
+  Proxied via `/api/tiles/strava/{z}/{x}/{y}.png` (`maxzoom: 11`, overzoomed by MapLibre) to `https://heatmap-external-{a,b,c}.strava.com/tiles/winter/hot/{z}/{x}/{y}.png` so WebGL tile fetches avoid browser CORS blocks; paired with real Camptocamp community GPS outing tracks and a 1-click Strava Global Heatmap deep-link.
 
 ### Server-Side Route Sync & Proxied Search (Never called directly from browser)
 - **Camptocamp v6 API**:
