@@ -161,6 +161,7 @@ def test_health_and_routes_endpoints() -> None:
     assert det["bera_url"].startswith("https://meteofrance.com")
     assert det["slf_url"].startswith("https://www.slf.ch")
     assert "strava.com/maps/global-heatmap" in det["strava_heatmap_url"]
+    assert "sport=BackcountrySki" in det["strava_heatmap_url"]
     assert len(det["outings"]) == 1
 
     r_gpx = client.get(f"/api/routes/{route_id}/gpx")
@@ -219,9 +220,9 @@ def test_upload_gpx_and_geocode_and_sync_auth() -> None:
         assert r_geo.status_code == 200
         assert r_geo.json()[0]["name"] == "Thonon-les-Bains"
 
-        mock.get("https://heatmap-external-a.strava.com/tiles/winter/hot/10/531/363.png").respond(
-            200, content=b"\x89PNG\r\n\x1a\n", headers={"Content-Type": "image/png"}
-        )
+        mock.get(
+            "https://heatmap-external-a.strava.com/tiles/sport_BackcountrySki/hot/10/531/363.png"
+        ).respond(200, content=b"\x89PNG\r\n\x1a\n", headers={"Content-Type": "image/png"})
         r_tile = client.get("/api/tiles/strava/10/531/363.png")
         assert r_tile.status_code == 200
         assert r_tile.headers["content-type"] == "image/png"

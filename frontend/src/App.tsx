@@ -75,8 +75,6 @@ export function App() {
     async (routeId: string) => {
       setSelectedRouteId(routeId);
       setLoadingDetail(true);
-      // Auto-enable Strava Winter Heatmap when a route/summit is selected
-      setStravaEnabled(true);
       try {
         const detail = await fetchRouteDetail(routeId, filters.startLat, filters.startLon);
         setSelectedDetail(detail);
@@ -118,7 +116,6 @@ export function App() {
     void loadRoutes(filters);
     setSelectedRouteId(created.id);
     setSelectedDetail(created);
-    setStravaEnabled(true);
   };
 
   return (
