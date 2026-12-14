@@ -141,7 +141,7 @@ export const OVERLAYS: OverlayConfig[] = [
     id: 'strava-winter',
     label: 'Strava Backcountry Ski',
     description: 'Backcountry skiing / ski touring density (public z11 overzoomed)',
-    tiles: ['/api/tiles/strava/{z}/{x}/{y}.png'],
+    tiles: ['/api/tiles/strava/backcountry/{z}/{x}/{y}.png'],
     tileSize: 256,
     maxzoom: 11,
     defaultOpacity: 0.82,

@@ -122,7 +122,7 @@ All external tile endpoints and API schemas below were live-verified against off
 - **Swiss Wildlife Quiet Zones**:
   `https://wmts.geo.admin.ch/1.0.0/ch.bafu.wrz-wildruhezonen_portal/default/current/3857/{z}/{x}/{y}.png`
 - **Strava Public Backcountry Ski Heatmap**:
-  Optional manual overlay (never auto-enabled on route click) proxied via `/api/tiles/strava/{z}/{x}/{y}.png` (`maxzoom: 11`, overzoomed by MapLibre) to `https://heatmap-external-{a,b,c}.strava.com/tiles/sport_BackcountrySki/hot/{z}/{x}/{y}.png` so only backcountry skiing / ski touring activity renders without browser CORS blocks; paired with real Camptocamp community GPS outing tracks and a 1-click Strava Global Heatmap deep-link.
+  Optional manual overlay (never auto-enabled on route click) proxied via `/api/tiles/strava/backcountry/{z}/{x}/{y}.png` (`maxzoom: 11`, overzoomed by MapLibre) to `https://heatmap-external-{a,b,c}.strava.com/tiles/sport_BackcountrySki/hot/{z}/{x}/{y}.png` so only backcountry skiing / ski touring activity renders without browser CORS blocks; paired with real Camptocamp community GPS outing tracks and a 1-click Strava Global Heatmap deep-link.
 
 ### Server-Side Route Sync & Proxied Search (Never called directly from browser)
 - **Camptocamp v6 API**:
